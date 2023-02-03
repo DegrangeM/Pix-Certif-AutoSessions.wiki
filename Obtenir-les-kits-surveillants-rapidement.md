@@ -19,7 +19,6 @@
 ou
 
 ```javascript
-
 {
     const ANNEE = new Date().getFullYear()
     const ACCESS_TOKEN = JSON.parse(localStorage.getItem('ember_simple_auth-session')).authenticated.access_token;
@@ -28,7 +27,7 @@ ou
         site: x[1].textContent.trim(),
         date: x[3].textContent.trim(),
         statut: x[8].textContent
-    })).filter(x => x.statut === 'Créée').filter(x => new Date(x.date).getFullYear() === ANNEE)
+    })).filter(x => x.statut === 'Créée').filter(x => x.date.match(/[0-9]{4}/)[0] == ANNEE)
     let p = Promise.resolve();
     for (let session of SESSIONS) {
         p = p.then(
@@ -36,6 +35,7 @@ ou
         ).then(
             r => r.blob()
         ).then(b => {
+            console.log(session.site + '-' + session.id);
             const lien = document.createElement('a');
             lien.setAttribute('href', URL.createObjectURL(b));
             lien.setAttribute('download', session.site + '-' + session.id)
@@ -43,6 +43,7 @@ ou
             return new Promise((resolve) => setTimeout(resolve, 500));
         });
     }
+    p = p.catch(e => { alert(e); });
 }
 ```
 
