@@ -1,3 +1,11 @@
+- Se rendre sur la page listant les certifications
+
+- Modifier le nombre de certif à afficher afin que toutes les certifs de cette année soient afficher (le mettre à 100 par exemple)
+
+- Ouvrir la console de développeur et coller le script en bas de cette page
+
+- Le script va lancer le téléchargement de toutes les certifs affichées sur la page qui ont le statut `Créée` et dont l'année de la date de passation est égale à l'année en cours. Il faudra éventuellement accepter les téléchargements multiples. Chaque téléchargement est espacé d'une demi-seconde.
+
 ```javascript
 {
     const ANNEE = new Date().getFullYear()
