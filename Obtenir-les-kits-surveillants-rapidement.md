@@ -16,6 +16,36 @@
 }
 ```
 
+ou
+
+```javascript
+
+{
+    const ANNEE = new Date().getFullYear()
+    const ACCESS_TOKEN = JSON.parse(localStorage.getItem('ember_simple_auth-session')).authenticated.access_token;
+    const SESSIONS = Array.from(document.querySelectorAll('.session-summary-list tbody tr')).map(x => x.querySelectorAll('td')).map(x => ({
+        id: x[0].textContent.trim(),
+        site: x[1].textContent.trim(),
+        date: x[3].textContent.trim(),
+        statut: x[8].textContent
+    })).filter(x => x.statut === 'Créée').filter(x => new Date(x.date).getFullYear() === ANNEE)
+    let p = Promise.resolve();
+    for (let session of SESSIONS) {
+        p = p.then(
+            () => fetch('https://certif.pix.fr/api/sessions/' + session.id + '/supervisor-kit?accessToken=' + ACCESS_TOKEN)
+        ).then(
+            r => r.blob()
+        ).then(b => {
+            const lien = document.createElement('a');
+            lien.setAttribute('href', URL.createObjectURL(b));
+            lien.setAttribute('download', session.site + '-' + session.id)
+            lien.click();
+            return new Promise((resolve) => setTimeout(resolve, 500));
+        });
+    }
+}
+```
+
 <!--
 ```javascript
 ACCESS_TOKEN = JSON.parse(localStorage.getItem('ember_simple_auth-session')).authenticated.access_token;
